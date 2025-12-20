@@ -1,24 +1,24 @@
 {
   "name": "pkjsm",
   "version": "0.1.0",
-  "description": "Pokemon save file editor for Electron and web",
+  "description": "Pokemon save file editor",
   "main": "dist/electron/main.js",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "build:electron": "tsc -p tsconfig.electron.json",
+    "watch:electron": "tsc -p tsconfig.electron.json --watch",
     "preview": "vite preview",
-    "electron:dev": "npm run build:electron && concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "electron:dev": "npm run build:electron && concurrently \"npm run watch:electron\" \"vite\" \"wait-on http://localhost:5173 && NODE_ENV=development electron .\"",
+    "electron:start": "npm run build:electron && NODE_ENV=development electron .",
     "electron:build": "npm run build && npm run build:electron && electron-builder",
     "type-check": "tsc --noEmit"
   },
   "keywords": [
     "pokemon",
-    "save-editor",
-    "electron",
-    "react"
+    "save-editor"
   ],
-  "author": "",
+  "author": "agilbe",
   "license": "MIT",
   "dependencies": {
     "@emotion/react": "^11.13.3",

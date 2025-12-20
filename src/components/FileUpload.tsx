@@ -3,7 +3,7 @@ import styled from '@emotion/styled';
 import { useAppStore } from '@/store/appStore';
 import { openSaveFile } from '@/utils/platform';
 import { parseSaveFile } from '@/utils/saveParser';
-import { colors } from '@/styles/global';
+import { useTheme } from '@/hooks/useTheme';
 
 const FileUploadContainer = styled.div`
   display: flex;
@@ -12,9 +12,9 @@ const FileUploadContainer = styled.div`
   gap: 1rem;
 `;
 
-const Button = styled.button<{ disabled?: boolean }>`
+const Button = styled.button<{ disabled?: boolean; colors: ReturnType<typeof useTheme> }>`
   padding: 0.5rem 1rem;
-  background-color: ${colors.primary};
+  background-color: ${(props) => props.colors.primary};
   color: white;
   border: none;
   border-radius: 4px;
@@ -23,26 +23,27 @@ const Button = styled.button<{ disabled?: boolean }>`
   transition: background-color 0.2s;
 
   &:hover:not(:disabled) {
-    background-color: ${colors.primaryHover};
+    background-color: ${(props) => props.colors.primaryHover};
   }
 
   &:disabled {
-    background-color: ${colors.border};
-    color: ${colors.textSecondary};
+    background-color: ${(props) => props.colors.border};
+    color: ${(props) => props.colors.textSecondary};
     cursor: not-allowed;
   }
 `;
 
-const ErrorMessage = styled.div`
-  color: ${colors.error};
+const ErrorMessage = styled.div<{ colors: ReturnType<typeof useTheme> }>`
+  color: ${(props) => props.colors.error};
   padding: 0.5rem;
-  background-color: ${colors.errorBackground};
+  background-color: ${(props) => props.colors.errorBackground};
   border-radius: 4px;
   margin-top: 0.5rem;
 `;
 
 export const FileUpload: React.FC = () => {
   const { loadSaveFile } = useAppStore();
+  const colors = useTheme();
   const [isLoading, setIsLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 
@@ -74,10 +75,10 @@ export const FileUpload: React.FC = () => {
 
   return (
     <FileUploadContainer>
-      <Button onClick={handleFileOpen} disabled={isLoading}>
+      <Button colors={colors} onClick={handleFileOpen} disabled={isLoading}>
         {isLoading ? 'Loading...' : 'Open Save File'}
       </Button>
-      {error && <ErrorMessage>{error}</ErrorMessage>}
+      {error && <ErrorMessage colors={colors}>{error}</ErrorMessage>}
     </FileUploadContainer>
   );
 };

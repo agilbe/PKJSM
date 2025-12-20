@@ -15,17 +15,3 @@ export const globalStyles = css`
     -moz-osx-font-smoothing: grayscale;
   }
 `;
-
-export const colors = {
-  background: '#1e1e1e',
-  surface: '#252526',
-  border: '#3e3e42',
-  text: '#d4d4d4',
-  textSecondary: '#858585',
-  primary: '#007acc',
-  primaryHover: '#005a9e',
-  error: '#f48771',
-  errorBackground: '#5a1d1d',
-  rowBackground: '#2d2d30',
-  sidebarHover: '#2a2d2e',
-};

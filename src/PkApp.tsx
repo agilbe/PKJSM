@@ -1,18 +1,18 @@
-import React from 'react';
 import styled from '@emotion/styled';
 import { Global } from '@emotion/react';
 import { useAppStore } from '@/store/appStore';
 import { Header } from '@/components/Header';
 import { WelcomeView } from '@/views/WelcomeView';
 import { EditorView } from '@/views/EditorView';
-import { globalStyles, colors } from '@/styles/global';
+import { globalStyles } from '@/styles/global';
+import { useTheme } from '@/hooks/useTheme';
 
-const AppContainer = styled.div`
+const AppContainer = styled.div<{ colors: ReturnType<typeof useTheme> }>`
   display: flex;
   flex-direction: column;
   height: 100vh;
-  background-color: ${colors.background};
-  color: ${colors.text};
+  background-color: ${(props) => props.colors.background};
+  color: ${(props) => props.colors.text};
 `;
 
 const Main = styled.main`
@@ -20,13 +20,14 @@ const Main = styled.main`
   overflow: hidden;
 `;
 
-function App() {
+const PkApp = () => {
   const { isFileLoaded } = useAppStore();
+  const colors = useTheme();
 
   return (
     <>
       <Global styles={globalStyles} />
-      <AppContainer>
+      <AppContainer colors={colors}>
         <Header />
         <Main>
           {!isFileLoaded ? <WelcomeView /> : <EditorView />}
@@ -36,4 +37,4 @@ function App() {
   );
 }
 
-export default App;
+export default PkApp;

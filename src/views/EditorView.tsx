@@ -1,37 +1,37 @@
 import React from 'react';
 import styled from '@emotion/styled';
 import { SaveOverview } from '@/components/SaveOverview';
-import { colors } from '@/styles/global';
+import { useTheme } from '@/hooks/useTheme';
 
 const EditorContainer = styled.div`
   display: flex;
   height: 100%;
 `;
 
-const Sidebar = styled.nav`
+const Sidebar = styled.nav<{ colors: ReturnType<typeof useTheme> }>`
   width: 200px;
-  background-color: ${colors.surface};
-  border-right: 1px solid ${colors.border};
+  background-color: ${(props) => props.colors.surface};
+  border-right: 1px solid ${(props) => props.colors.border};
   padding: 1rem;
 `;
 
-const SidebarTitle = styled.h3`
+const SidebarTitle = styled.h3<{ colors: ReturnType<typeof useTheme> }>`
   margin-bottom: 1rem;
-  color: ${colors.primary};
+  color: ${(props) => props.colors.primary};
 `;
 
 const MenuList = styled.ul`
   list-style: none;
 `;
 
-const MenuItem = styled.li`
+const MenuItem = styled.li<{ colors: ReturnType<typeof useTheme> }>`
   padding: 0.5rem;
   cursor: pointer;
   border-radius: 4px;
   transition: background-color 0.2s;
 
   &:hover {
-    background-color: ${colors.sidebarHover};
+    background-color: ${(props) => props.colors.sidebarHover};
   }
 `;
 
@@ -42,17 +42,19 @@ const Content = styled.div`
 `;
 
 export const EditorView: React.FC = () => {
+  const colors = useTheme();
+
   return (
     <EditorContainer>
-      <Sidebar>
-        <SidebarTitle>Editor</SidebarTitle>
+      <Sidebar colors={colors}>
+        <SidebarTitle colors={colors}>Editor</SidebarTitle>
         <MenuList>
-          <MenuItem>Overview</MenuItem>
-          <MenuItem>Trainer Info</MenuItem>
-          <MenuItem>Pokemon Party</MenuItem>
-          <MenuItem>Pokemon PC</MenuItem>
-          <MenuItem>Items</MenuItem>
-          <MenuItem>Pokedex</MenuItem>
+          <MenuItem colors={colors}>Overview</MenuItem>
+          <MenuItem colors={colors}>Trainer Info</MenuItem>
+          <MenuItem colors={colors}>Pokemon Party</MenuItem>
+          <MenuItem colors={colors}>Pokemon PC</MenuItem>
+          <MenuItem colors={colors}>Items</MenuItem>
+          <MenuItem colors={colors}>Pokedex</MenuItem>
         </MenuList>
       </Sidebar>
       <Content>

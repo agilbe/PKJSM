@@ -28,7 +28,7 @@ ipcMain.handle('dialog:openFile', async () => {
   const result = await dialog.showOpenDialog({
     properties: ['openFile'],
     filters: [
-      { name: 'Pokemon Save Files', extensions: ['sav', 'gba', 'nds', '3ds', 'dsv', 'dat'] },
+      { name: 'Pokemon Save Files', extensions: ['sav', 'gba', 'nds', '3ds', 'dsv'] },
       { name: 'All Files', extensions: ['*'] },
     ],
   });

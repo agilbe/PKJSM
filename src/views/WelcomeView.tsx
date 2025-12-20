@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from '@emotion/styled';
 import { FileUpload } from '@/components/FileUpload';
-import { colors } from '@/styles/global';
+import { useTheme } from '@/hooks/useTheme';
 
 const WelcomeContainer = styled.div`
   display: flex;
@@ -16,16 +16,18 @@ const Title = styled.h2`
   font-size: 2rem;
 `;
 
-const Subtitle = styled.p`
+const Subtitle = styled.p<{ colors: ReturnType<typeof useTheme> }>`
   font-size: 1.2rem;
-  color: ${colors.textSecondary};
+  color: ${(props) => props.colors.textSecondary};
 `;
 
 export const WelcomeView: React.FC = () => {
+  const colors = useTheme();
+
   return (
     <WelcomeContainer>
       <Title>Welcome to PKJSM</Title>
-      <Subtitle>Pokemon Save File Editor</Subtitle>
+      <Subtitle colors={colors}>A JS Pokemon Save Manager</Subtitle>
       <FileUpload />
     </WelcomeContainer>
   );
