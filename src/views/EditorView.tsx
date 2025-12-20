@@ -1,24 +1,63 @@
 import React from 'react';
+import styled from '@emotion/styled';
 import { SaveOverview } from '@/components/SaveOverview';
-import './EditorView.css';
+import { colors } from '@/styles/global';
+
+const EditorContainer = styled.div`
+  display: flex;
+  height: 100%;
+`;
+
+const Sidebar = styled.nav`
+  width: 200px;
+  background-color: ${colors.surface};
+  border-right: 1px solid ${colors.border};
+  padding: 1rem;
+`;
+
+const SidebarTitle = styled.h3`
+  margin-bottom: 1rem;
+  color: ${colors.primary};
+`;
+
+const MenuList = styled.ul`
+  list-style: none;
+`;
+
+const MenuItem = styled.li`
+  padding: 0.5rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: ${colors.sidebarHover};
+  }
+`;
+
+const Content = styled.div`
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+`;
 
 export const EditorView: React.FC = () => {
   return (
-    <div className="editor-view">
-      <nav className="sidebar">
-        <h3>Editor</h3>
-        <ul>
-          <li>Overview</li>
-          <li>Trainer Info</li>
-          <li>Pokemon Party</li>
-          <li>Pokemon PC</li>
-          <li>Items</li>
-          <li>Pokedex</li>
-        </ul>
-      </nav>
-      <div className="content">
+    <EditorContainer>
+      <Sidebar>
+        <SidebarTitle>Editor</SidebarTitle>
+        <MenuList>
+          <MenuItem>Overview</MenuItem>
+          <MenuItem>Trainer Info</MenuItem>
+          <MenuItem>Pokemon Party</MenuItem>
+          <MenuItem>Pokemon PC</MenuItem>
+          <MenuItem>Items</MenuItem>
+          <MenuItem>Pokedex</MenuItem>
+        </MenuList>
+      </Sidebar>
+      <Content>
         <SaveOverview />
-      </div>
-    </div>
+      </Content>
+    </EditorContainer>
   );
 };
